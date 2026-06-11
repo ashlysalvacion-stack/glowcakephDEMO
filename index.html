@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlowcakePH — Cakes & Gifts | Less Sugar, More Love</title>
+<meta name="description" content="Handcrafted custom cakes and gifts from Manila. Bespoke basque cheesecakes, character candle designs, and thoughtful details. Because every cake deserves a soul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8F4;
+    --cream-2:#FFF1EC;
+    --blush:#FCE4E9;
+    --blush-2:#FAD4DC;
+    --pink:#F3A7BE;
+    --rose:#E5739A;
+    --rose-deep:#D6588A;
+    --cocoa:#6E5142;
+    --cocoa-soft:#9A8173;
+    --gold:#D9B36A;
+    --blue:#9FCBDE;
+    --blue-soft:#D7ECF3;
+    --mint:#BFE3C8;
+    --shadow:0 18px 40px -22px rgba(143,86,103,.45);
+    --shadow-sm:0 8px 22px -14px rgba(143,86,103,.5);
+    --ring:#F6C9D6;
+    --maxw:1140px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--cocoa);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Fredoka',sans-serif;font-weight:600;color:var(--cocoa);margin:0;line-height:1.15}
+  a{color:inherit}
+  img,svg{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .script{font-family:'Caveat',cursive;color:var(--rose);font-weight:700}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.5em;
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1rem;
+    border:none;border-radius:999px;padding:.78em 1.5em;cursor:pointer;
+    text-decoration:none;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn-primary{background:var(--rose);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{background:var(--rose-deep);transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--rose);border:2px solid var(--ring)}
+  .btn-ghost:hover{border-color:var(--rose);transform:translateY(-2px)}
+  .btn:focus-visible, a:focus-visible, .chip:focus-visible, .opt:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,248,244,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid #F6DCE3;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand .mark{width:42px;height:42px;flex:none}
+  .brand b{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.25rem;color:var(--rose);letter-spacing:.3px}
+  .nav-links{display:flex;align-items:center;gap:6px}
+  .nav-links a{font-family:'Fredoka',sans-serif;font-weight:500;text-decoration:none;color:var(--cocoa);padding:.5em .85em;border-radius:999px;font-size:.97rem;transition:background .15s,color .15s}
+  .nav-links a:hover{background:var(--blush);color:var(--rose-deep)}
+  .nav-cta{margin-left:6px}
+  .menu-btn{display:none;background:#fff;border:2px solid var(--ring);border-radius:12px;width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center}
+  .menu-btn span,.menu-btn span::before,.menu-btn span::after{content:"";display:block;width:20px;height:2.5px;background:var(--rose);border-radius:2px;position:relative;transition:.2s}
+  .menu-btn span::before{position:absolute;top:-6px}
+  .menu-btn span::after{position:absolute;top:6px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:64px 0 72px;overflow:hidden;
+    background:radial-gradient(120% 90% at 80% -10%, var(--blush) 0%, rgba(252,228,233,0) 55%),
+               radial-gradient(120% 90% at 0% 0%, var(--blue-soft) 0%, rgba(215,236,243,0) 50%),
+               var(--cream);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:.5em;background:#fff;border:1.5px dashed var(--pink);color:var(--rose-deep);
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:.82rem;letter-spacing:.4px;padding:.4em 1em;border-radius:999px;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.4rem,5.2vw,3.7rem);font-weight:700;margin:.55em 0 .15em;color:var(--cocoa)}
+  .hero h1 .glow{color:var(--rose)}
+  .hero .tag{font-family:'Caveat',cursive;color:var(--rose);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.2rem);line-height:1;margin-bottom:.5em}
+  .hero p.lead{font-size:1.08rem;max-width:34ch;color:var(--cocoa-soft);margin:0 0 1.6em}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-badges{display:flex;gap:18px;margin-top:26px;flex-wrap:wrap}
+  .hero-badges div{font-size:.86rem;color:var(--cocoa-soft);display:flex;align-items:center;gap:7px;font-weight:600}
+  .hero-badges b{color:var(--rose);font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem}
+  .logo-stage{display:flex;justify-content:center;align-items:center;position:relative}
+  .logo-badge{width:min(420px,92%);filter:drop-shadow(0 24px 40px rgba(214,88,138,.22))}
+
+  .float{position:absolute;pointer-events:none;opacity:.85}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+  .float{animation:bob 6s ease-in-out infinite}
+
+  /* ---------- section frame ---------- */
+  section{padding:72px 0;scroll-margin-top:78px}
+  .head{text-align:center;max-width:640px;margin:0 auto 44px}
+  .head .kicker{font-family:'Caveat',cursive;color:var(--rose);font-weight:700;font-size:1.5rem;display:block;margin-bottom:.1em}
+  .head h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+  .head p{color:var(--cocoa-soft);margin:.7em auto 0;font-size:1.04rem}
+
+  /* ---------- about ---------- */
+  .about{background:linear-gradient(180deg,var(--cream) 0%, var(--blush) 100%)}
+  .about-card{background:#fff;border-radius:30px;padding:clamp(30px,5vw,56px);box-shadow:var(--shadow);
+    display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center;border:1px solid #FBE4EA}
+  .about-soul{text-align:center}
+  .about-soul .big{font-family:'Caveat',cursive;font-weight:700;color:var(--rose);font-size:clamp(2rem,5vw,3rem);line-height:1.05}
+  .about-soul .heart{margin:14px auto 0;width:74px}
+  .about-copy p{font-size:1.1rem;margin:0 0 1em;color:var(--cocoa)}
+  .about-copy p:last-child{margin-bottom:0}
+  .about-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px}
+  .about-meta div{font-size:.92rem;color:var(--cocoa-soft)}
+  .about-meta b{display:block;font-family:'Fredoka',sans-serif;color:var(--rose);font-size:1.05rem}
+
+  /* ---------- gallery ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px}
+  .chip{font-family:'Fredoka',sans-serif;font-weight:500;font-size:.95rem;background:#fff;border:2px solid var(--ring);
+    color:var(--cocoa);padding:.5em 1.15em;border-radius:999px;cursor:pointer;transition:.18s}
+  .chip:hover{border-color:var(--rose)}
+  .chip.active{background:var(--rose);border-color:var(--rose);color:#fff}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border-radius:24px;overflow:hidden;border:1px solid #FBE4EA;box-shadow:var(--shadow-sm);
+    display:flex;flex-direction:column;transition:transform .2s ease, box-shadow .2s ease;animation:pop .35s ease both}
+  @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+  .card{cursor:pointer}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .card:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+  .card .view-hint{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92);color:var(--rose-deep);font-family:'Fredoka',sans-serif;font-weight:500;font-size:.72rem;padding:.3em .8em;border-radius:999px;box-shadow:var(--shadow-sm);opacity:0;transform:translateY(-4px);transition:.18s}
+  .card{position:relative}
+  .card:hover .view-hint,.card:focus-visible .view-hint{opacity:1;transform:none}
+  .card .art{aspect-ratio:1/1;background:radial-gradient(120% 120% at 50% 20%, #fff 0%, var(--blush) 100%);display:flex;align-items:center;justify-content:center;padding:14px}
+  .card .art svg{width:78%}
+  .card .body{padding:18px 20px 22px}
+  .card h3{font-size:1.18rem;margin-bottom:.2em}
+  .card .desc{font-size:.92rem;color:var(--cocoa-soft);margin-bottom:12px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:.72rem;font-weight:700;color:var(--rose-deep);background:var(--blush);padding:.3em .7em;border-radius:999px;letter-spacing:.2px}
+
+  /* ---------- design detail modal ---------- */
+  .modal-overlay{position:fixed;inset:0;background:rgba(110,81,66,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;opacity:0;pointer-events:none;transition:opacity .2s ease}
+  .modal-overlay.open{opacity:1;pointer-events:auto}
+  .modal{background:#fff;border-radius:28px;max-width:520px;width:100%;max-height:90vh;overflow:auto;box-shadow:var(--shadow);border:1px solid #FBE4EA;position:relative;transform:translateY(14px) scale(.98);transition:transform .22s ease}
+  .modal-overlay.open .modal{transform:none}
+  .modal-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:var(--rose);font-size:1.5rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);z-index:2;font-family:'Nunito'}
+  .modal-close:hover{background:var(--blush)}
+  .modal-art{background:radial-gradient(120% 120% at 50% 18%, #fff 0%, var(--blush) 100%);padding:38px 28px;display:flex;align-items:center;justify-content:center;border-radius:28px 28px 0 0}
+  .modal-art svg{width:64%;max-width:230px}
+  .modal-body{padding:24px 28px 28px}
+  .modal-body h3{font-size:1.6rem;margin-bottom:10px}
+  .modal-body .tags{margin-bottom:15px}
+  .modal-body .m-desc{color:var(--cocoa-soft);font-size:1.02rem;margin:0 0 22px}
+  .modal-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .modal-actions .btn{flex:1 1 auto;justify-content:center;min-width:150px}
+  @media (prefers-reduced-motion:reduce){.modal,.modal-overlay{transition:none}.modal-overlay.open .modal{transform:none}}
+
+  /* ---------- builder ---------- */
+  .builder{background:linear-gradient(180deg,var(--blush) 0%, var(--cream) 30%)}
+  .build-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:30px;align-items:start}
+  .steps{display:flex;flex-direction:column;gap:22px}
+  .step{background:#fff;border-radius:24px;padding:24px 26px;border:1px solid #FBE4EA;box-shadow:var(--shadow-sm)}
+  .step-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .step-num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem}
+  .step-head h3{font-size:1.25rem}
+  .step-head small{display:block;color:var(--cocoa-soft);font-weight:600;font-size:.82rem;font-family:'Nunito'}
+  .opts{display:grid;gap:10px}
+  .opts.sizes{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .opts.flavors{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .opts.styles{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .opt{position:relative;text-align:left;background:var(--cream);border:2px solid #F3E2E6;border-radius:16px;
+    padding:12px 14px;cursor:pointer;font-family:inherit;color:var(--cocoa);transition:.16s;display:flex;flex-direction:column;gap:2px}
+  .opt:hover{border-color:var(--pink);background:#fff}
+  .opt.sel{border-color:var(--rose);background:#fff;box-shadow:0 0 0 3px var(--ring) inset}
+  .opt .o-name{font-family:'Fredoka',sans-serif;font-weight:500;font-size:1rem}
+  .opt .o-sub{font-size:.78rem;color:var(--cocoa-soft)}
+  .opt .o-price{font-family:'Fredoka',sans-serif;color:var(--rose);font-weight:600;font-size:.92rem}
+  .opt.style-opt{padding:16px}
+  .opt.style-opt .o-name{font-size:1.08rem}
+  .opt .o-desc{font-size:.82rem;color:var(--cocoa-soft);margin-top:2px}
+
+  .summary{position:sticky;top:88px;background:#fff;border-radius:26px;padding:26px;border:1px solid #FBE4EA;box-shadow:var(--shadow)}
+  .summary h3{font-size:1.3rem;margin-bottom:6px}
+  .summary .sub{font-size:.88rem;color:var(--cocoa-soft);margin-bottom:18px}
+  .sum-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px dashed #F1DDE2;font-size:.95rem}
+  .sum-line .k{color:var(--cocoa-soft);font-weight:600}
+  .sum-line .v{font-family:'Fredoka',sans-serif;font-weight:500;text-align:right}
+  .sum-line .v small{display:block;color:var(--rose);font-size:.8rem}
+  .sum-line .v .v-none{font-family:'Nunito';font-weight:600;color:var(--cocoa-soft);opacity:.7}
+  .total{display:flex;justify-content:space-between;align-items:center;margin:18px 0 6px}
+  .total .t-label{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem}
+  .total .t-amount{font-family:'Fredoka',sans-serif;font-weight:700;font-size:2rem;color:var(--rose)}
+  .total .t-amount.req{font-size:1.15rem}
+  .incl{background:var(--blush);border-radius:14px;padding:13px 16px;font-size:.82rem;color:var(--cocoa);margin:16px 0}
+  .incl b{font-family:'Fredoka',sans-serif;color:var(--rose-deep);display:block;margin-bottom:3px}
+  .note{font-size:.76rem;color:var(--cocoa-soft);text-align:center;margin-top:12px;line-height:1.4}
+  .summary .btn-primary{width:100%;justify-content:center;margin-top:4px}
+  .sum-empty{text-align:center;padding:6px 4px 2px}
+  .sum-empty .se-art{width:120px;margin:6px auto 10px;opacity:.92}
+  .sum-empty p{font-size:.96rem;color:var(--cocoa);margin:0 auto 14px;max-width:30ch}
+  .sum-empty .se-or{display:block;font-family:'Caveat',cursive;color:var(--rose);font-weight:700;font-size:1.15rem;margin-bottom:8px}
+  .sum-empty .btn-ghost{width:100%;justify-content:center}
+
+  /* ---------- why ---------- */
+  .why{background:var(--cream)}
+  .why-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .feat{background:#fff;border-radius:20px;padding:24px 18px;text-align:center;border:1px solid #FBE4EA;box-shadow:var(--shadow-sm)}
+  .feat .ico{width:54px;height:54px;margin:0 auto 12px}
+  .feat h4{font-size:1.02rem;margin-bottom:4px}
+  .feat p{font-size:.84rem;color:var(--cocoa-soft);margin:0}
+
+  /* ---------- order ---------- */
+  .order{background:linear-gradient(180deg,var(--cream) 0%, var(--blush) 100%)}
+  .order-card{background:#fff;border-radius:30px;padding:clamp(28px,5vw,52px);box-shadow:var(--shadow);border:1px solid #FBE4EA;text-align:center}
+  .order-card h2{font-size:clamp(1.7rem,4vw,2.3rem)}
+  .order-card>p{color:var(--cocoa-soft);max-width:46ch;margin:.7em auto 28px;font-size:1.05rem}
+  .channels{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:8px}
+  .channel{display:flex;align-items:center;gap:9px;background:var(--cream);border:2px solid #F3E2E6;border-radius:16px;padding:12px 20px;font-family:'Fredoka',sans-serif;font-weight:500;text-decoration:none;color:var(--cocoa);transition:.18s}
+  .channel:hover{border-color:var(--rose);transform:translateY(-2px)}
+  .channel small{display:block;font-family:'Nunito';font-weight:600;font-size:.72rem;color:var(--cocoa-soft)}
+  .dot{width:10px;height:10px;border-radius:50%}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--cocoa);color:#fff;padding:54px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;margin-bottom:34px}
+  footer .brand b{color:#fff}
+  footer p{color:#E8D7CE;font-size:.95rem;max-width:34ch}
+  footer h5{font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;margin:0 0 14px;color:var(--blush-2)}
+  footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+  footer ul a{color:#EBDCD4;text-decoration:none;font-size:.94rem;transition:color .15s}
+  footer ul a:hover{color:#fff}
+  .foot-tag{font-family:'Caveat',cursive;font-size:1.5rem;color:var(--blush-2);font-weight:700}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.13);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;color:#CDB6AB}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;text-align:center}
+    .hero p.lead{margin-left:auto;margin-right:auto}
+    .hero-cta,.hero-badges{justify-content:center}
+    .eyebrow{margin:0 auto}
+    .logo-stage{order:-1;margin-bottom:8px}
+    .about-card{grid-template-columns:1fr;text-align:center}
+    .about-meta{justify-content:center}
+    .build-grid{grid-template-columns:1fr}
+    .summary{position:static}
+    .why-grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    .nav-links{position:absolute;top:70px;left:0;right:0;background:var(--cream);flex-direction:column;align-items:stretch;
+      gap:0;padding:8px 16px 16px;border-bottom:1px solid #F6DCE3;box-shadow:var(--shadow-sm);display:none}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:.8em 1em}
+    .nav-cta{margin:8px 0 0}
+    .menu-btn{display:flex}
+    .gallery{grid-template-columns:1fr 1fr;gap:14px}
+  }
+  @media (max-width:460px){
+    .gallery{grid-template-columns:1fr}
+    .why-grid{grid-template-columns:1fr}
+    section{padding:54px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .float{animation:none}
+    *{scroll-behavior:auto !important}
+    .card{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="GlowcakePH home">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="48" fill="#fff" stroke="#E5739A" stroke-width="3"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#F6C9D6" stroke-width="2" stroke-dasharray="2 4"/>
+        <!-- bunny -->
+        <ellipse cx="38" cy="40" rx="4" ry="10" fill="#fff" stroke="#C9A28C" stroke-width="1.4"/>
+        <ellipse cx="46" cy="40" rx="4" ry="10" fill="#fff" stroke="#C9A28C" stroke-width="1.4"/>
+        <ellipse cx="38" cy="40" rx="1.6" ry="6" fill="#F8C9D6"/>
+        <ellipse cx="46" cy="40" rx="1.6" ry="6" fill="#F8C9D6"/>
+        <circle cx="42" cy="54" r="11" fill="#fff" stroke="#C9A28C" stroke-width="1.4"/>
+        <circle cx="39" cy="53" r="1.3" fill="#6E5142"/><circle cx="45" cy="53" r="1.3" fill="#6E5142"/>
+        <circle cx="36.5" cy="56" r="2" fill="#F8C9D6"/><circle cx="47.5" cy="56" r="2" fill="#F8C9D6"/>
+        <!-- bear -->
+        <circle cx="62" cy="42" r="3.4" fill="#F6B7C8"/><circle cx="71" cy="42" r="3.4" fill="#F6B7C8"/>
+        <circle cx="66.5" cy="54" r="11" fill="#FBD0DC" stroke="#D98AA0" stroke-width="1.3"/>
+        <circle cx="63.5" cy="53" r="1.3" fill="#6E5142"/><circle cx="69.5" cy="53" r="1.3" fill="#6E5142"/>
+        <path d="M65 57 q1.5 1.6 3 0" fill="none" stroke="#6E5142" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </a>
+    <nav class="nav-links" id="navlinks" aria-label="Primary">
+      <a href="#designs">Designs</a>
+      <a href="#build">Build a Cake</a>
+      <a href="#about">About</a>
+      <a href="#why">Why Us</a>
+      <a class="btn btn-primary nav-cta" href="#order">Order Now</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <svg class="float" style="top:12%;left:6%;--r:-8deg;width:34px" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C7 22 2 16 2 10A7 7 0 0116 7 7 7 0 0130 10c0 6-5 12-14 18z" fill="#F8C9D6"/></svg>
+  <svg class="float" style="top:62%;left:3%;--r:10deg;width:26px;animation-delay:1.2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#D9B36A"/></svg>
+  <svg class="float" style="top:18%;right:8%;--r:12deg;width:30px;animation-delay:.6s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#9FCBDE"/></svg>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">✦ Handmade in Manila</span>
+      <h1>Every cake deserves<br>a <span class="glow">soul.</span></h1>
+      <p class="tag">Less Sugar, More Love</p>
+      <p class="lead">Bespoke basque cheesecakes, original character candles, and thoughtful little details — handcrafted for your sweetest moments.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#build">Build Your Cake →</a>
+        <a class="btn btn-ghost" href="#designs">View Designs</a>
+      </div>
+      <div class="hero-badges">
+        <div><b>15k+</b> happy followers</div>
+        <div><b>100%</b> handmade</div>
+        <div><b>Malate</b> · Manila</div>
+      </div>
+    </div>
+    <div class="logo-stage">
+      <!-- ===== CLEAN VECTOR LOGO BADGE ===== -->
+      <svg class="logo-badge" viewBox="0 0 400 400" role="img" aria-label="GlowcakePH — Devoted to Handmade Products. Less Sugar, More Love.">
+        <defs>
+          <path id="arcTop" d="M 70 200 A 130 130 0 0 1 330 200" fill="none"/>
+        </defs>
+        <circle cx="200" cy="200" r="196" fill="#fff"/>
+        <circle cx="200" cy="200" r="192" fill="none" stroke="#E5739A" stroke-width="5"/>
+        <circle cx="200" cy="200" r="178" fill="#FFF8F4"/>
+        <circle cx="200" cy="200" r="166" fill="none" stroke="#F6C9D6" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>
+        <text font-family="Fredoka, sans-serif" font-size="14.5" font-weight="500" letter-spacing="2.3" fill="#E5739A">
+          <textPath href="#arcTop" startOffset="50%" text-anchor="middle">DEVOTED TO HANDMADE PRODUCTS</textPath>
+        </text>
+
+        <!-- ===== mascot scene (compact, upper-middle) ===== -->
+        <!-- table -->
+        <rect x="124" y="208" width="152" height="8" rx="4" fill="#EBD4C7"/>
+        <rect x="138" y="216" width="7" height="22" rx="3.5" fill="#EBD4C7"/>
+        <rect x="255" y="216" width="7" height="22" rx="3.5" fill="#EBD4C7"/>
+
+        <!-- little cake in middle -->
+        <ellipse cx="200" cy="208" rx="22" ry="6" fill="#F4D9A6"/>
+        <rect x="180" y="186" width="40" height="22" rx="6" fill="#FBE6C2"/>
+        <path d="M180 192 q10 7 20 0 t20 0 v-5 q-10 6 -20 0 t-20 0z" fill="#fff"/>
+        <circle cx="200" cy="182" r="5" fill="#F3A7BE"/>
+        <path d="M200 178 a2.6 2.6 0 0 1 0 5.2 2.6 2.6 0 0 1 0-5.2" fill="#E5739A"/>
+
+        <!-- bunny (left) -->
+        <ellipse cx="146" cy="138" rx="6" ry="17" fill="#fff" stroke="#C9A28C" stroke-width="2.2"/>
+        <ellipse cx="160" cy="138" rx="6" ry="17" fill="#fff" stroke="#C9A28C" stroke-width="2.2"/>
+        <ellipse cx="146" cy="138" rx="2.2" ry="10" fill="#F8C9D6"/>
+        <ellipse cx="160" cy="138" rx="2.2" ry="10" fill="#F8C9D6"/>
+        <circle cx="153" cy="166" r="21" fill="#fff" stroke="#C9A28C" stroke-width="2.2"/>
+        <rect x="135" y="184" width="34" height="28" rx="14" fill="#fff" stroke="#C9A28C" stroke-width="2.2"/>
+        <circle cx="147" cy="164" r="2.3" fill="#6E5142"/><circle cx="159" cy="164" r="2.3" fill="#6E5142"/>
+        <circle cx="142" cy="169" r="3.4" fill="#F8C9D6"/><circle cx="164" cy="169" r="3.4" fill="#F8C9D6"/>
+        <path d="M150 169 q3 2.2 6 0" fill="none" stroke="#6E5142" stroke-width="1.8" stroke-linecap="round"/>
+
+        <!-- bear (right, blush) with little chef hat -->
+        <ellipse cx="247" cy="120" rx="19" ry="11" fill="#fff"/>
+        <rect x="237" y="124" width="20" height="8" rx="3" fill="#FBD0DC"/>
+        <circle cx="240" cy="124" r="6" fill="#F6B7C8"/><circle cx="258" cy="124" r="6" fill="#F6B7C8"/>
+        <circle cx="247" cy="166" r="21" fill="#FBD0DC" stroke="#D98AA0" stroke-width="2"/>
+        <rect x="231" y="184" width="34" height="28" rx="14" fill="#FBD0DC" stroke="#D98AA0" stroke-width="2"/>
+        <circle cx="241" cy="164" r="2.3" fill="#6E5142"/><circle cx="253" cy="164" r="2.3" fill="#6E5142"/>
+        <circle cx="236" cy="169" r="3.4" fill="#EF9FB4"/><circle cx="258" cy="169" r="3.4" fill="#EF9FB4"/>
+        <path d="M244 169 q3 2.2 6 0" fill="none" stroke="#6E5142" stroke-width="1.8" stroke-linecap="round"/>
+
+        <!-- wordmark -->
+        <path d="M104 196 l2.6 5.4 5.4 2.6 -5.4 2.6 -2.6 5.4 -2.6-5.4 -5.4-2.6 5.4-2.6z" fill="#9FCBDE"/>
+        <path d="M296 196 l2.6 5.4 5.4 2.6 -5.4 2.6 -2.6 5.4 -2.6-5.4 -5.4-2.6 5.4-2.6z" fill="#D9B36A"/>
+        <text x="200" y="288" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="37" fill="#E5739A" letter-spacing="1">GLOWCAKEPH</text>
+        <text x="200" y="322" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="27" fill="#C97E96">Less Sugar, More Love</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-card">
+      <div class="about-soul">
+        <div class="big">Because every<br>cake deserves<br>a soul.</div>
+        <svg class="heart" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56C16 45 6 35 6 22A12 12 0 0132 14 12 12 0 0158 22c0 13-10 23-26 34z" fill="#F8C9D6" stroke="#E5739A" stroke-width="2.5"/></svg>
+      </div>
+      <div class="about-copy">
+        <span class="kicker script">Our story</span>
+        <h2 style="font-size:1.7rem;margin:.1em 0 .6em">A handcrafted cake & gift brand from Manila</h2>
+        <p>Inspired by love, memories, pets, and everyday moments, we create custom cakes with original character candles and thoughtful details.</p>
+        <p>From bespoke basque cheesecakes to our signature glow characters — each one is made by hand, less sweet and just right, to make someone's day a little brighter.</p>
+        <div class="about-meta">
+          <div><b>Bespoke</b>Cheesecake & creamcake</div>
+          <div><b>Original</b>Character candles</div>
+          <div><b>Made-to-order</b>For every occasion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGNS GALLERY ============ -->
+<section id="designs">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Signature designs</span>
+      <h2>A glow for every occasion</h2>
+      <p>Birthdays, weddings, graduations, thank-you's, or just because. Filter to find your favourite — every design is fully customizable.</p>
+    </div>
+    <div class="filters" id="filters" role="tablist" aria-label="Filter designs">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="wedding">Wedding</button>
+      <button class="chip" data-cat="character">Cute Characters</button>
+      <button class="chip" data-cat="cheesecake">Cheesecakes</button>
+      <button class="chip" data-cat="celebration">Celebration</button>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============ BUILD YOUR CAKE ============ -->
+<section class="builder" id="build">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Order guide</span>
+      <h2>Build your cake in 3 steps</h2>
+      <p>Pick a size, a flavour, and a style — your price updates as you go. Tap and play below. 🎂</p>
+    </div>
+    <div class="build-grid">
+      <div class="steps">
+        <div class="step">
+          <div class="step-head"><div class="step-num">1</div><div><h3>Choose your size</h3><small>Base price · serves</small></div></div>
+          <div class="opts sizes" id="sizeOpts"></div>
+        </div>
+        <div class="step">
+          <div class="step-head"><div class="step-num">2</div><div><h3>Choose your flavour</h3><small>Add-on per cake</small></div></div>
+          <div class="opts flavors" id="flavorOpts"></div>
+        </div>
+        <div class="step">
+          <div class="step-head"><div class="step-num">3</div><div><h3>Choose your style</h3><small>Decoration level</small></div></div>
+          <div class="opts styles" id="styleOpts"></div>
+        </div>
+      </div>
+
+      <aside class="summary" aria-live="polite">
+        <h3>Your cake</h3>
+        <p class="sub">Less Sugar, More Love — made to order.</p>
+
+        <!-- empty state: shown until the customer selects something -->
+        <div id="sumEmpty" class="sum-empty">
+          <div class="se-art" aria-hidden="true">
+            <svg viewBox="0 0 200 180">
+              <ellipse cx="100" cy="168" rx="58" ry="7" fill="#F1DCD0"/>
+              <path d="M48 120 v18 a52 13 0 0 0 104 0 v-18z" fill="#EAD7B8"/>
+              <ellipse cx="100" cy="120" rx="52" ry="14" fill="#FBE2EA"/>
+              <circle cx="56" cy="118" r="8" fill="#FBE2EA"/><circle cx="72" cy="118" r="8" fill="#FBE2EA"/><circle cx="88" cy="118" r="8" fill="#FBE2EA"/><circle cx="104" cy="118" r="8" fill="#FBE2EA"/><circle cx="120" cy="118" r="8" fill="#FBE2EA"/><circle cx="136" cy="118" r="8" fill="#FBE2EA"/><circle cx="144" cy="118" r="8" fill="#FBE2EA"/>
+              <rect x="97" y="92" width="6" height="22" rx="3" fill="#F3A7BE"/>
+              <path d="M100 80 q5 6 0 12 q-5 -6 0 -12z" fill="#F6B73C"/>
+            </svg>
+          </div>
+          <p>Tap a size, flavour, and style to see your price build up here. ✨</p>
+          <span class="se-or">just want a ready-made design?</span>
+          <a class="btn btn-ghost" href="#order">Message us to order</a>
+        </div>
+
+        <!-- detail: shown once a selection is made -->
+        <div id="sumDetail" hidden>
+          <div class="sum-line"><span class="k">Size</span><span class="v" id="sumSize">—</span></div>
+          <div class="sum-line"><span class="k">Flavour</span><span class="v" id="sumFlavor">—</span></div>
+          <div class="sum-line"><span class="k">Style</span><span class="v" id="sumStyle">—</span></div>
+          <div class="total"><span class="t-label">Running total</span><span class="t-amount" id="total">₱0</span></div>
+          <div class="incl"><b>Always included ♥</b>Burnt basque cheesecake base · original character candle · cutlery & stickers</div>
+          <a class="btn btn-primary" id="orderBtn" href="#order">Order this cake</a>
+          <p class="note">Final price depends on your chosen design and materials. 2-tier cakes are priced upon request.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY US ============ -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Why GlowcakePH</span>
+      <h2>Little details, big happiness</h2>
+    </div>
+    <div class="why-grid" id="whyGrid"></div>
+  </div>
+</section>
+
+<!-- ============ ORDER ============ -->
+<section class="order" id="order">
+  <div class="wrap">
+    <div class="order-card">
+      <span class="kicker script">Ready to celebrate?</span>
+      <h2>Order your glow cake</h2>
+      <p>Message us your design, date, and pick-up or delivery preference. We'll handle the rest — gift-ready and made with love.</p>
+      <div class="channels">
+        <a class="channel" href="https://www.instagram.com/glowcakeph/" target="_blank" rel="noopener"><span class="dot" style="background:#E5739A"></span>DM on Instagram<small>@glowcakeph</small></a>
+        <a class="channel" href="https://www.facebook.com/Glowcakeph" target="_blank" rel="noopener"><span class="dot" style="background:#9FCBDE"></span>Message on Facebook<small>Glowcakeph</small></a>
+        <span class="channel"><span class="dot" style="background:#5BC689"></span>GrabFood<small>Delivery</small></span>
+        <span class="channel"><span class="dot" style="background:#F386A6"></span>foodpanda<small>Delivery</small></span>
+      </div>
+      <p class="note" style="margin-top:18px">📍 Malate (Vito Cruz), Manila, Philippines · DM to order</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN DETAIL MODAL ============ -->
+<div class="modal-overlay" id="designModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div class="modal-art" id="modalArt"></div>
+    <div class="modal-body">
+      <h3 id="modalTitle"></h3>
+      <div class="tags" id="modalTags"></div>
+      <p class="m-desc" id="modalDesc"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modalOrder">Order this design</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#home" style="margin-bottom:14px">
+          <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="48" fill="#fff" stroke="#E5739A" stroke-width="3"/>
+            <circle cx="42" cy="54" r="11" fill="#fff" stroke="#C9A28C" stroke-width="1.4"/>
+            <ellipse cx="38" cy="40" rx="3.4" ry="9" fill="#fff" stroke="#C9A28C" stroke-width="1.4"/>
+            <ellipse cx="46" cy="40" rx="3.4" ry="9" fill="#fff" stroke="#C9A28C" stroke-width="1.4"/>
+            <circle cx="66.5" cy="54" r="11" fill="#FBD0DC" stroke="#D98AA0" stroke-width="1.3"/>
+            <circle cx="62" cy="44" r="3" fill="#F6B7C8"/><circle cx="71" cy="44" r="3" fill="#F6B7C8"/>
+          </svg>
+          <b>GlowcakePH</b>
+        </a>
+        <p>Glow Celebrate | Cakes & Gifts & Decor. Handcrafted in Manila, made with love.</p>
+        <p class="foot-tag" style="margin-top:10px">Less Sugar, More Love ♥</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#designs">Designs</a></li>
+          <li><a href="#build">Build a Cake</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#why">Why GlowcakePH</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Order & Connect</h5>
+        <ul>
+          <li><a href="https://www.instagram.com/glowcakeph/" target="_blank" rel="noopener">Instagram · @glowcakeph</a></li>
+          <li><a href="https://www.facebook.com/Glowcakeph" target="_blank" rel="noopener">Facebook · Glowcakeph</a></li>
+          <li><a href="#order">GrabFood & foodpanda</a></li>
+          <li><a href="#order">📍 Malate, Manila</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 GlowcakePH. All rights reserved.</span>
+      <span>Because every cake deserves a soul.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------------- mobile menu ---------------- */
+const menuBtn = document.getElementById('menuBtn');
+const navlinks = document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>{
+  const open = navlinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+function closeMenu(){navlinks.classList.remove('open');menuBtn.setAttribute('aria-expanded',false);}
+
+/* ---------------- in-page smooth scroll (works inside sandboxed preview) ----------------
+   Runs in the CAPTURE phase and stops propagation so the preview's external-link
+   guard never sees the click. preventDefault cancels the hash navigation entirely. */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a) return;
+  const id=a.getAttribute('href').slice(1);
+  if(!id) return;
+  const target=document.getElementById(id);
+  if(!target) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  closeMenu();
+},true);
+
+/* ---------------- cake illustration generator ---------------- */
+function toppers(type){
+  switch(type){
+    case 'bunny': return `
+      <ellipse cx="92" cy="40" rx="5" ry="15" fill="#fff" stroke="#C9A28C" stroke-width="2"/>
+      <ellipse cx="108" cy="40" rx="5" ry="15" fill="#fff" stroke="#C9A28C" stroke-width="2"/>
+      <ellipse cx="92" cy="40" rx="2" ry="9" fill="#F8C9D6"/><ellipse cx="108" cy="40" rx="2" ry="9" fill="#F8C9D6"/>
+      <circle cx="100" cy="62" r="18" fill="#fff" stroke="#C9A28C" stroke-width="2"/>
+      <circle cx="94" cy="60" r="2" fill="#6E5142"/><circle cx="106" cy="60" r="2" fill="#6E5142"/>
+      <circle cx="89" cy="64" r="3" fill="#F8C9D6"/><circle cx="111" cy="64" r="3" fill="#F8C9D6"/>
+      <path d="M97 65 q3 2 6 0" fill="none" stroke="#6E5142" stroke-width="1.6" stroke-linecap="round"/>`;
+    case 'bear': return `
+      <circle cx="89" cy="48" r="7" fill="#C99A6A"/><circle cx="111" cy="48" r="7" fill="#C99A6A"/>
+      <circle cx="100" cy="62" r="19" fill="#D9AA77"/>
+      <circle cx="94" cy="60" r="2" fill="#4A3528"/><circle cx="106" cy="60" r="2" fill="#4A3528"/>
+      <ellipse cx="100" cy="67" rx="6" ry="4.5" fill="#F2DCC2"/>
+      <ellipse cx="100" cy="65" rx="2.4" ry="1.8" fill="#4A3528"/>`;
+    case 'puppy': return `
+      <ellipse cx="84" cy="60" rx="7" ry="13" fill="#fff" stroke="#E4C9BA" stroke-width="2"/>
+      <ellipse cx="116" cy="60" rx="7" ry="13" fill="#fff" stroke="#E4C9BA" stroke-width="2"/>
+      <circle cx="100" cy="58" r="19" fill="#fff" stroke="#E4C9BA" stroke-width="2"/>
+      <circle cx="94" cy="56" r="2.2" fill="#3A2A20"/><circle cx="106" cy="56" r="2.2" fill="#3A2A20"/>
+      <ellipse cx="100" cy="62" rx="3.4" ry="2.6" fill="#3A2A20"/>
+      <circle cx="89" cy="62" r="3" fill="#F8C9D6"/><circle cx="111" cy="62" r="3" fill="#F8C9D6"/>`;
+    case 'couple': return `
+      <circle cx="86" cy="56" r="8" fill="#C99A6A"/><circle cx="81" cy="49" r="3" fill="#C99A6A"/><circle cx="91" cy="49" r="3" fill="#C99A6A"/>
+      <path d="M78 60 h16 v8 a8 8 0 0 1 -16 0z" fill="#3A3340"/>
+      <circle cx="114" cy="56" r="8" fill="#E8D6C2"/><circle cx="109" cy="49" r="3" fill="#E8D6C2"/><circle cx="119" cy="49" r="3" fill="#E8D6C2"/>
+      <path d="M106 60 h16 v9 a8 8 0 0 1 -16 0z" fill="#fff"/>
+      <path d="M100 44 l2 5 5 2 -5 2 -2 5 -2-5 -5-2 5-2z" fill="#E5739A"/>`;
+    case 'candle': return `
+      <rect x="97" y="42" width="6" height="20" rx="3" fill="#F3A7BE"/>
+      <path d="M100 30 q5 6 0 12 q-5 -6 0 -12z" fill="#F6B73C"/>
+      <path d="M100 33 q3 4 0 8 q-3 -4 0 -8z" fill="#F8D24A"/>
+      <path d="M82 66 C72 60 68 55 68 49 a7 7 0 0 1 14 -3 7 7 0 0 1 14 3 c0 6 -4 11 -14 17z" fill="#F8C9D6" stroke="#E5739A" stroke-width="1.6" transform="translate(18,4) scale(.5)"/>`;
+    case 'flower': return `
+      ${[0,72,144,216,288].map(a=>`<ellipse cx="100" cy="48" rx="6" ry="11" fill="#F8C9D6" transform="rotate(${a} 100 60)"/>`).join('')}
+      <circle cx="100" cy="60" r="7" fill="#F6B73C"/>`;
+    case 'heart': default: return `
+      <path d="M100 74 C84 62 74 53 74 42 a10 10 0 0 1 26 -6 10 10 0 0 1 26 6 c0 11 -10 20 -26 32z" fill="#F3A7BE" stroke="#E5739A" stroke-width="2"/>`;
+  }
+}
+function cakeSVG({cake,frost,ribbon,topper}){
+  const bow = ribbon ? `
+    <path d="M100 116 q-12 -10 -20 -2 q-3 6 6 8 q9 1 14 -6z" fill="${ribbon}"/>
+    <path d="M100 116 q12 -10 20 -2 q3 6 -6 8 q-9 1 -14 -6z" fill="${ribbon}"/>
+    <circle cx="100" cy="116" r="4" fill="${ribbon}"/>` : '';
+  return `<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="100" cy="168" rx="62" ry="8" fill="#F1DCD0"/>
+    <path d="M44 120 v18 a56 14 0 0 0 112 0 v-18z" fill="${cake}"/>
+    <ellipse cx="100" cy="120" rx="56" ry="15" fill="${frost}"/>
+    ${[52,68,84,100,116,132,148].map(x=>`<circle cx="${x}" cy="118" r="9" fill="${frost}"/>`).join('')}
+    <ellipse cx="100" cy="114" rx="48" ry="11" fill="${frost}" opacity=".55"/>
+    ${bow}
+    ${toppers(topper)}
+  </svg>`;
+}
+
+/* ---------------- designs data ---------------- */
+const designs = [
+  {name:'Lumo Loyal Couple', cat:'wedding', social:'facebook', desc:'Signature couple candle. Forever together, glowing in every moment.', tags:['Wedding','Couple Candle'], art:{cake:'#E8C9A0',frost:'#FFFFFF',ribbon:null,topper:'couple'}},
+  {name:'Custom Cream Cake', cat:'wedding', social:'facebook', desc:'Two-tier, beautifully frosted. Your love story, in soft pink.', tags:['Wedding','Two-tier'], art:{cake:'#F6C7D5',frost:'#FBE2EA',ribbon:'#F3A7BE',topper:'couple'}},
+  {name:'Momo Couple', cat:'wedding', social:'facebook', desc:'Basque cheesecake topped with the cutest bride & groom puppies.', tags:['Wedding','Cheesecake'], art:{cake:'#E0B071',frost:'#FFFFFF',ribbon:null,topper:'puppy'}},
+  {name:'Lumo Sunny', cat:'wedding', social:'facebook', desc:'Berries, blooms & bunnies. Made with love, baked for forever.', tags:['Wedding','Fruit'], art:{cake:'#E8C9A0',frost:'#F8C9D6',ribbon:'#E05A6E',topper:'bunny'}},
+  {name:'Creamy Momo Puppy', cat:'character', social:'facebook', desc:'A little puppy, a lot of love. Cheesecake or chiffon inside.', tags:['Character','Puppy'], art:{cake:'#F3E7C8',frost:'#FBF3E2',ribbon:'#F8C9D6',topper:'puppy'}},
+  {name:'Dreamy Lumo Design', cat:'character', social:'facebook', desc:'Adorable Lumo bear in soft pastels. A little dream, big happiness.', tags:['Character','Pastel'], art:{cake:'#FBE7A6',frost:'#CDE8F0',ribbon:'#F3A7BE',topper:'bear'}},
+  {name:'Lumo Spark', cat:'character', social:'facebook', desc:'Bear candle & biscuit — small cake, big bear hug.', tags:['Character','Bear Candle'], art:{cake:'#EAD7B8',frost:'#FFFFFF',ribbon:null,topper:'bear'}},
+  {name:'Lumi Bunny 5"', cat:'character', social:'instagram', desc:'Soft, fluffy and made to melt hearts. Custom colours & themes.', tags:['Character','Bunny'], art:{cake:'#F6C7D5',frost:'#FBE2EA',ribbon:'#F3A7BE',topper:'bunny'}},
+  {name:'Tiramisu Basque', cat:'cheesecake', social:'instagram', desc:'Tiramisu + basque cheesecake — the dream combo. Rich, creamy, not too sweet.', tags:['Cheesecake','Tiramisu'], art:{cake:'#C99A6A',frost:'#B98856',ribbon:'#9FCBDE',topper:'heart'}},
+  {name:'Burnt Basque', cat:'cheesecake', social:'instagram', desc:"Manila's cutest basque burnt cheesecake. Premium, creamy, handmade.", tags:['Cheesecake','Classic'], art:{cake:'#D9A35E',frost:'#E9BE78',ribbon:null,topper:'flower'}},
+  {name:'Shepherd Cake', cat:'celebration', social:'facebook', desc:'A meadow of hand-piped sheep. A sweet way to say thank you.', tags:['Celebration','Thank You'], art:{cake:'#BFE3C8',frost:'#A9D9B6',ribbon:null,topper:'flower'}},
+  {name:'Lumo Ember', cat:'celebration', social:'instagram', desc:'8-inch celebration cake for birthdays, grads & monthsaries.', tags:['Celebration','Gift'], art:{cake:'#E8C9A0',frost:'#FBE2EA',ribbon:'#F3A7BE',topper:'candle'}},
+];
+const gallery = document.getElementById('gallery');
+function renderGallery(cat){
+  gallery.innerHTML='';
+  designs.forEach((d,gi)=>{
+    if(cat!=='all' && d.cat!==cat) return;
+    const el=document.createElement('article');
+    el.className='card';
+    el.tabIndex=0;
+    el.setAttribute('role','button');
+    el.setAttribute('aria-label',d.name+' — view details');
+    el.dataset.i=gi;
+    el.innerHTML=`<span class="view-hint">View →</span>
+      <div class="art">${cakeSVG(d.art)}</div>
+      <div class="body">
+        <h3>${d.name}</h3>
+        <p class="desc">${d.desc}</p>
+        <div class="tags">${d.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+      </div>`;
+    el.addEventListener('click',()=>openModal(gi));
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(gi);} });
+    gallery.appendChild(el);
+  });
+}
+renderGallery('all');
+document.querySelectorAll('#filters .chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    renderGallery(c.dataset.cat);
+  });
+});
+
+/* ---------------- design detail modal ---------------- */
+const overlay=document.getElementById('designModal');
+const mArt=document.getElementById('modalArt');
+const mTitle=document.getElementById('modalTitle');
+const mTags=document.getElementById('modalTags');
+const mDesc=document.getElementById('modalDesc');
+const mOrder=document.getElementById('modalOrder');
+const mClose=document.getElementById('modalClose');
+let lastFocused=null;
+
+function openModal(i){
+  const d=designs[i];
+  lastFocused=document.activeElement;
+  mArt.innerHTML=cakeSVG(d.art);
+  mTitle.textContent=d.name;
+  mTags.innerHTML=d.tags.map(t=>`<span>${t}</span>`).join('');
+  mDesc.textContent=d.desc;
+  overlay.hidden=false;
+  requestAnimationFrame(()=>overlay.classList.add('open'));
+  document.body.style.overflow='hidden';
+  mClose.focus();
+}
+function closeModal(){
+  overlay.classList.remove('open');
+  document.body.style.overflow='';
+  setTimeout(()=>{overlay.hidden=true;},200);
+  if(lastFocused) lastFocused.focus();
+}
+mClose.addEventListener('click',closeModal);
+overlay.addEventListener('click',e=>{ if(e.target===overlay) closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !overlay.hidden) closeModal(); });
+mOrder.addEventListener('click',()=>{
+  lastFocused=null;
+  closeModal();
+  const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  setTimeout(()=>document.getElementById('order').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),60);
+});
+
+/* ---------------- cake builder ---------------- */
+const sizes=[
+  {id:'mini',name:'Mini',serves:'Serves 1–2',price:399},
+  {id:'5in',name:'5 inch',serves:'Serves 3–4',price:1199},
+  {id:'6in',name:'6 inch',serves:'Serves 4–6',price:1499},
+  {id:'8in',name:'8 inch',serves:'Serves 7–12',price:1999},
+  {id:'tier',name:'2 Tiers',serves:'Serves 4–18',price:null},
+];
+const flavors=[
+  {name:'Original',add:0},{name:'Oreo',add:100},{name:'Cocoa',add:100},{name:'Ube',add:100},
+  {name:'Vanilla',add:150},{name:'Chocolate',add:150},{name:'Strawberry',add:200},{name:'Blueberry',add:200},
+  {name:'Matcha',add:200},{name:'Yogurt',add:200},{name:'Tiramisu',add:300},{name:'Biscoff',add:300},
+];
+const styles=[
+  {id:'A',name:'Pure & Classic',add:200,desc:'Clean, elegant, timeless.'},
+  {id:'C',name:'Dreamy & Creamy',add:300,desc:'Soft swirls & cute character toppers.'},
+  {id:'B',name:'Grand Celebration',add:500,desc:'Full decor, candles — the works.'},
+];
+const peso=n=>'₱'+n.toLocaleString('en-PH');
+let state={size:null,flavor:null,style:null};
+
+const sizeOpts=document.getElementById('sizeOpts');
+const flavorOpts=document.getElementById('flavorOpts');
+const styleOpts=document.getElementById('styleOpts');
+
+function toggle(kind,i){ state[kind]=(state[kind]===i)?null:i; sync(); }
+
+sizes.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='opt';b.setAttribute('aria-pressed','false');
+  b.innerHTML=`<span class="o-name">${s.name}</span><span class="o-sub">${s.serves}</span>
+    <span class="o-price">${s.price===null?'Upon request':peso(s.price)}</span>`;
+  b.addEventListener('click',()=>toggle('size',i));
+  sizeOpts.appendChild(b);
+});
+flavors.forEach((f,i)=>{
+  const b=document.createElement('button');
+  b.className='opt';b.setAttribute('aria-pressed','false');
+  b.innerHTML=`<span class="o-name">${f.name}</span><span class="o-price">${f.add===0?'Free':'+'+peso(f.add)}</span>`;
+  b.addEventListener('click',()=>toggle('flavor',i));
+  flavorOpts.appendChild(b);
+});
+styles.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='opt style-opt';b.setAttribute('aria-pressed','false');
+  b.innerHTML=`<span class="o-name">Style ${s.id} · ${s.name}</span><span class="o-desc">${s.desc}</span>
+    <span class="o-price">+${peso(s.add)}</span>`;
+  b.addEventListener('click',()=>toggle('style',i));
+  styleOpts.appendChild(b);
+});
+
+function markSel(container,idx){
+  [...container.children].forEach((c,i)=>{
+    const on=i===idx;
+    c.classList.toggle('sel',on);
+    c.setAttribute('aria-pressed',on?'true':'false');
+  });
+}
+const sumEmpty=document.getElementById('sumEmpty');
+const sumDetail=document.getElementById('sumDetail');
+const NONE='<span class="v-none">Not chosen</span>';
+
+function sync(){
+  markSel(sizeOpts,state.size);
+  markSel(flavorOpts,state.flavor);
+  markSel(styleOpts,state.style);
+
+  const hasAny = state.size!==null || state.flavor!==null || state.style!==null;
+  sumEmpty.hidden = hasAny;
+  sumDetail.hidden = !hasAny;
+  if(!hasAny) return;
+
+  const s  = state.size!==null  ? sizes[state.size]   : null;
+  const f  = state.flavor!==null? flavors[state.flavor]: null;
+  const st = state.style!==null ? styles[state.style] : null;
+
+  document.getElementById('sumSize').innerHTML   = s ?`${s.name}<small>${s.price===null?'upon request':peso(s.price)}</small>`:NONE;
+  document.getElementById('sumFlavor').innerHTML = f ?`${f.name}<small>${f.add===0?'free':'+'+peso(f.add)}</small>`:NONE;
+  document.getElementById('sumStyle').innerHTML  = st?`${st.name}<small>+${peso(st.add)}</small>`:NONE;
+
+  const total=document.getElementById('total');
+  const btn=document.getElementById('orderBtn');
+  if(s && s.price===null){
+    total.textContent='Upon request';
+    total.classList.add('req');
+    btn.textContent='Inquire about 2-tier';
+  }else{
+    const sum=(s?s.price:0)+(f?f.add:0)+(st?st.add:0);
+    total.textContent=peso(sum);
+    total.classList.remove('req');
+    btn.textContent='Order this cake';
+  }
+}
+sync();
+
+/* ---------------- why-us cards ---------------- */
+const feats=[
+  {t:'Handmade with Love',d:'Every cake crafted by hand, never mass-made.',c:'#F8C9D6',ico:'heart'},
+  {t:'Fresh Ingredients',d:'Premium quality you can taste in every bite.',c:'#BFE3C8',ico:'leaf'},
+  {t:'Less Sweet, Just Right',d:'Balanced flavour — sweetness that never overwhelms.',c:'#FBE7A6',ico:'cake'},
+  {t:'Character Candles',d:'Original glow candles found only here.',c:'#F3A7BE',ico:'candle'},
+  {t:'Gift-Ready Packaging',d:'Arrives beautifully boxed and ready to celebrate.',c:'#9FCBDE',ico:'gift'},
+];
+const icons={
+  heart:'<path d="M27 47C14 37 6 30 6 20A9 9 0 0 1 27 14 9 9 0 0 1 48 20c0 10 -8 17 -21 27z" fill="VAR"/>',
+  leaf:'<path d="M27 6C12 8 8 24 12 40c14 4 30 -2 30 -22 -8 4 -16 2 -15 -12z" fill="VAR"/>',
+  cake:'<rect x="10" y="26" width="34" height="20" rx="4" fill="VAR"/><rect x="22" y="14" width="4" height="10" fill="#E5739A"/><circle cx="24" cy="12" r="3" fill="#F6B73C"/>',
+  candle:'<rect x="24" y="18" width="6" height="26" rx="3" fill="VAR"/><path d="M27 6 q5 6 0 12 q-5 -6 0 -12z" fill="#F6B73C"/>',
+  gift:'<rect x="10" y="22" width="34" height="22" rx="3" fill="VAR"/><rect x="10" y="22" width="34" height="8" fill="#fff" opacity=".5"/><rect x="24" y="14" width="6" height="30" fill="#E5739A"/>'
+};
+const whyGrid=document.getElementById('whyGrid');
+feats.forEach(f=>{
+  const el=document.createElement('div');
+  el.className='feat';
+  el.innerHTML=`<svg class="ico" viewBox="0 0 54 54">${icons[f.ico].replace('VAR',f.c)}</svg>
+    <h4>${f.t}</h4><p>${f.d}</p>`;
+  whyGrid.appendChild(el);
+});
+</script>
+</body>
+</html>
